@@ -1,14 +1,13 @@
 import {
-	LabelBuilder,
+	defineComponent,	LabelBuilder,
 	ModalBuilder,
 	ModalChannelSelectMenuBuilder,
 	ModalRoleSelectMenuBuilder,
 	ModalUserSelectMenuBuilder,
 } from "mini-interactions";
-import type { ComponentHandler } from "mini-interactions";
 
 /** `test_showcase_resolved` — opens a modal with member, role & channel select menus. */
-export const showcaseResolvedButton = {
+export const showcaseResolvedButton = defineComponent({
 	customId: "test_showcase_resolved",
 
 	handler: (async (interaction) => {
@@ -52,5 +51,5 @@ export const showcaseResolvedButton = {
 			);
 
 		return interaction.showModal(modal);
-	}) satisfies ComponentHandler,
-};
+	}),
+});

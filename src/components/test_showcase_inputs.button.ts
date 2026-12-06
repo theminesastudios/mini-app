@@ -1,13 +1,12 @@
 import {
-	LabelBuilder,
+	defineComponent,	LabelBuilder,
 	ModalBuilder,
 	TextInputBuilder,
 	TextInputStyle,
 } from "mini-interactions";
-import type { ComponentHandler } from "mini-interactions";
 
 /** `test_showcase_inputs` — opens a modal with paragraph + short text inputs. */
-export const showcaseInputsButton = {
+export const showcaseInputsButton = defineComponent({
 	customId: "test_showcase_inputs",
 
 	handler: (async (interaction) => {
@@ -40,5 +39,5 @@ export const showcaseInputsButton = {
 			);
 
 		return interaction.showModal(modal);
-	}) satisfies ComponentHandler,
-};
+	}),
+});

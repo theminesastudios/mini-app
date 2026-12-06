@@ -1,5 +1,5 @@
 import {
-	ContainerBuilder,
+	defineModal,	ContainerBuilder,
 	GalleryBuilder,
 	GalleryItemBuilder,
 	MessageFlags,
@@ -9,10 +9,9 @@ import {
 	TextDisplayBuilder,
 	ThumbnailBuilder,
 } from "mini-interactions";
-import type { ModalHandler } from "mini-interactions";
 
 /** `test_showcase_upload_modal` — previews uploaded attachments in a Components V2 container. */
-export const showcaseUploadModal = {
+export const showcaseUploadModal = defineModal({
 	customId: "test_showcase_upload_modal",
 
 	handler: (async (interaction) => {
@@ -84,5 +83,5 @@ export const showcaseUploadModal = {
 			flags: MessageFlags.IsComponentsV2,
 			components: [container.toJSON()],
 		});
-	}) satisfies ModalHandler,
-};
+	}),
+});

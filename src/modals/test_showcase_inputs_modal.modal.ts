@@ -1,7 +1,7 @@
-import type { ModalHandler } from "mini-interactions";
+import { defineModal } from "mini-interactions";
 
 /** `test_showcase_inputs_modal` — reads short + paragraph text input values. */
-export const showcaseInputsModal = {
+export const showcaseInputsModal = defineModal({
 	customId: "test_showcase_inputs_modal",
 
 	handler: (async (interaction) => {
@@ -15,5 +15,5 @@ export const showcaseInputsModal = {
 				`**Paragraph:** ${paragraph ? `\n>>> ${paragraph}` : "—"}`,
 			].join("\n"),
 		});
-	}) satisfies ModalHandler,
-};
+	}),
+});

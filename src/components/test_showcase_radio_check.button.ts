@@ -1,14 +1,13 @@
 import {
-	CheckboxBuilder,
+	defineComponent,	CheckboxBuilder,
 	CheckboxGroupBuilder,
 	LabelBuilder,
 	ModalBuilder,
 	RadioBuilder,
 } from "mini-interactions";
-import type { ComponentHandler } from "mini-interactions";
 
 /** `test_showcase_radio_check` — opens a modal with radio group, checkbox group and single checkbox. */
-export const showcaseRadioCheckButton = {
+export const showcaseRadioCheckButton = defineComponent({
 	customId: "test_showcase_radio_check",
 
 	handler: (async (interaction) => {
@@ -65,5 +64,5 @@ export const showcaseRadioCheckButton = {
 			);
 
 		return interaction.showModal(modal);
-	}) satisfies ComponentHandler,
-};
+	}),
+});

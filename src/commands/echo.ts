@@ -1,11 +1,10 @@
-import { CommandBuilder } from "mini-interactions";
-import type { SlashCommandHandler } from "mini-interactions";
+import { CommandBuilder, defineCommand } from "mini-interactions";
 
 /**
  * `/echo` — demonstrates the v0.6+ wrapped interaction option resolver.
  * Handlers receive typed interactions with option resolvers and reply methods.
  */
-export const echoCommand = {
+export const echoCommand = defineCommand({
 	data: new CommandBuilder()
 		.setName("echo")
 		.setDescription("Echoes your text back")
@@ -22,5 +21,5 @@ export const echoCommand = {
 		return interaction.reply({
 			content: `🔊 ${text}`,
 		});
-	}) satisfies SlashCommandHandler,
-};
+	}),
+});

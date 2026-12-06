@@ -1,7 +1,7 @@
-import type { ComponentHandler } from "mini-interactions";
+import { defineComponent } from "mini-interactions";
 
 /** `test_channel_select` — channel select menu that replies with resolved channels. */
-export const channelSelect = {
+export const channelSelect = defineComponent({
 	customId: "test_channel_select",
 
 	handler: (async (interaction) => {
@@ -11,5 +11,5 @@ export const channelSelect = {
 		return interaction.reply({
 			content: `**💬 Channel select** — you picked: ${mentions}`,
 		});
-	}) satisfies ComponentHandler,
-};
+	}),
+});
