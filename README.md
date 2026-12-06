@@ -37,12 +37,12 @@ bun run generate
 Command module shape:
 
 ```ts
-import { CommandBuilder } from "mini-interactions";
+import { CommandBuilder, defineCommand } from "mini-interactions";
 
-export const myCommand = {
+export const myCommand = defineCommand({
   data: new CommandBuilder().setName("my_command").setDescription("Does something"),
   handler: (interaction) => interaction.reply({ content: "Hello!" }),
-};
+});
 ```
 
-Component/modal modules use `{ customId, handler }`. The generated manifest statically imports every module, so edge/serverless bundlers can trace them while you keep file-based auto-registration.
+Component/modal modules use `defineComponent({ customId, handler })` and `defineModal({ customId, handler })`. The generated manifest statically imports every module, so edge/serverless bundlers can trace them while you keep file-based auto-registration.
