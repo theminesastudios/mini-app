@@ -1,5 +1,5 @@
-import { CommandBuilder } from "@minesa-org/mini-interaction";
-import type { SlashCommandHandler } from "@minesa-org/mini-interaction";
+import { CommandBuilder } from "mini-interactions";
+import type { SlashCommandHandler } from "mini-interactions";
 
 /**
  * `/echo` — demonstrates the v0.6+ wrapped interaction option resolver.

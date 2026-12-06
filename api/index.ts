@@ -1,4 +1,4 @@
-import { mini } from "./interactions.js";
+import { mini } from "./oauth-mini.js";
 
 /**
  * Linked-roles landing page. Renders `index.html` and redirects the visitor

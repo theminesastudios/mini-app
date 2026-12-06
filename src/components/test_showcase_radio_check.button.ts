@@ -4,8 +4,8 @@ import {
 	LabelBuilder,
 	ModalBuilder,
 	RadioBuilder,
-} from "@minesa-org/mini-interaction";
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_showcase_radio_check` — opens a modal with radio group, checkbox group and single checkbox. */
 export const showcaseRadioCheckButton = {

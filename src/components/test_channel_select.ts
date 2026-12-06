@@ -1,4 +1,4 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_channel_select` — channel select menu that replies with resolved channels. */
 export const channelSelect = {

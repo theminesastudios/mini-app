@@ -8,8 +8,8 @@ import {
 	SeparatorSpacingSize,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
-} from "@minesa-org/mini-interaction";
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
+import type { ModalHandler } from "mini-interactions";
 
 /** `test_showcase_upload_modal` — previews uploaded attachments in a Components V2 container. */
 export const showcaseUploadModal = {

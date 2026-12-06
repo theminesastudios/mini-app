@@ -1,4 +1,4 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_mode_followup` — string select that sends a follow-up reply. */
 export const modeFollowupSelect = {

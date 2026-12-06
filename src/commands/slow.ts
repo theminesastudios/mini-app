@@ -1,5 +1,5 @@
-import { CommandBuilder } from "@minesa-org/mini-interaction";
-import type { SlashCommandHandler } from "@minesa-org/mini-interaction";
+import { CommandBuilder } from "mini-interactions";
+import type { SlashCommandHandler } from "mini-interactions";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

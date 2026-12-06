@@ -1,4 +1,4 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_accessory_button` — section accessory button that confirms the click. */
 export const accessoryButton = {

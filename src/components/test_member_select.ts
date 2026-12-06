@@ -1,4 +1,4 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_member_select` — user select menu that replies mentioning the picks. */
 export const memberSelect = {

@@ -1,4 +1,4 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_role_select` — role select menu that replies with resolved roles. */
 export const roleSelect = {

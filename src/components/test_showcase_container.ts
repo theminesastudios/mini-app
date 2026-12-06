@@ -8,7 +8,7 @@ import {
 	StringSelectMenuBuilder,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
-} from "@minesa-org/mini-interaction";
+} from "mini-interactions";
 import type { APIComponentInContainer } from "discord-api-types/v10";
 
 const HERO_IMAGE = "https://cdn.discordapp.com/embed/avatars/0.png";

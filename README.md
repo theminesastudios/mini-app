@@ -1,119 +1,48 @@
-# Mini App Template (mini-interaction ≥ 0.9)
+# Mini App — modular mini-interactions starter
 
-Starter template for Discord HTTP-interaction apps built on **auto-discovery**:
-drop handler files into convention directories and `MiniInteraction` picks them
-up automatically. No manual router wiring, no explicit registration in the
-endpoint file.
+Starter Discord HTTP-interactions bot using `mini-interactions` with generated static module manifests. Add files in the convention directories, regenerate the manifest, and deploy — no manual router wiring.
 
-## What's inside
+## Structure
 
 | Path | Purpose |
 | --- | --- |
-| `api/interactions.ts` | Vercel endpoint — 3 lines, auto-discovers all handlers |
-| `api/index.ts` | Linked-roles landing page (`index.html`) |
-| `api/discord-oauth-callback.ts` | OAuth2 callback: stores tokens in `MiniDatabase`, updates role metadata |
-| `src/commands/ping.ts` | `/ping` — Components V2 container + section + button |
-| `src/commands/echo.ts` | `/echo` — typed option resolver demo |
-| `src/components/ping_button.ts` | Button → modal with a modal-side select menu |
-| `src/components/ping_menu.ts` | Select menu component handler |
-| `src/modals/ping_modal.ts` | Modal submit handler |
-| `src/utils/database.ts` | Shared `MiniDatabase` instance + helpers |
-| `scripts/register.ts` | Auto-discovers and registers commands + linked-role metadata |
+| `api/interactions.ts` | Edge interactions endpoint using `createBot` |
+| `src/commands/` | Slash command modules |
+| `src/components/` | Button/select component modules |
+| `src/modals/` | Modal submit modules |
+| `src/mini-interactions.generated.ts` | Generated static manifest; do not edit |
+| `api/index.ts` | Linked-roles landing page |
+| `api/discord-oauth-callback.ts` | OAuth2 callback and token storage |
+| `scripts/register.ts` | Command and linked-role metadata registration |
 
-## 1. Prepare
+## Start
 
 ```bash
-npm install
-cp env.example .env   # then fill in the values
+bun install
+cp env.example .env # fill Discord and MongoDB values
+bun run generate
+bun run register
 ```
 
-## 2. Register commands & metadata
+Deploy to Vercel, then set **Interactions Endpoint URL** to `https://<your-app>/api/interactions` and the OAuth redirect to `https://<your-app>/api/discord-oauth-callback`.
+
+## Add a feature
+
+Create a file in `src/commands`, `src/components`, or `src/modals`, then run:
 
 ```bash
-npm run register
+bun run generate
 ```
 
-Set `DISCORD_GUILD_ID` to register instantly on one guild; leave it unset for
-global registration.
-
-## 3. Deploy — Vercel
-
-```bash
-npm install -g vercel
-vercel login && vercel link
-vercel --prod
-```
-
-Then in the [Developer Portal](https://discord.com/developers/applications):
-
-- **Interactions Endpoint URL** → `https://<your-app>/api/interactions`
-- **OAuth2 redirect** → `https://<your-app>/api/discord-oauth-callback`
-
-> [!TIP]
-> Importing the repository into Vercel and adding the environment variables is
-> even easier — no CLI needed.
-
-## Adding features
-
-1. **New command:** Create `src/commands/my_command.ts` with this shape:
+Command module shape:
 
 ```ts
-import { CommandBuilder } from "@minesa-org/mini-interaction";
-import type { SlashCommandHandler } from "@minesa-org/mini-interaction";
+import { CommandBuilder } from "mini-interactions";
 
 export const myCommand = {
-	data: new CommandBuilder().setName("my_command").setDescription("Does something"),
-	handler: (async (interaction) => {
-		return interaction.reply({ content: "Hello!" });
-	}) satisfies SlashCommandHandler,
+  data: new CommandBuilder().setName("my_command").setDescription("Does something"),
+  handler: (interaction) => interaction.reply({ content: "Hello!" }),
 };
 ```
 
-2. **New component:** Create `src/components/my_button.ts` with this shape:
-
-```ts
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
-
-export const myButton = {
-	customId: "my_button",
-	handler: (async (interaction) => {
-		return interaction.reply({ content: "Clicked!", ephemeral: true });
-	}) satisfies ComponentHandler,
-};
-```
-
-3. **New modal:** Create `src/modals/my_form.ts` with this shape:
-
-```ts
-import type { ModalHandler } from "@minesa-org/mini-interaction";
-
-export const myModal = {
-	customId: "my_form",
-	handler: (async (interaction) => {
-		const value = interaction.getTextFieldValue("field_id");
-		return interaction.reply({ content: `You said: ${value}` });
-	}) satisfies ModalHandler,
-};
-```
-
-That's it — `MiniInteraction` auto-discovers all files in `src/commands/`,
-`src/components/`, and `src/modals/`. No other registration needed.
-
-## Handler API reference
-
-| Handler type | `interaction` methods | Return |
-|---|---|---|
-| Command | `interaction.options.getString()`, `.getUser()`, `.getInteger()`, etc. | `interaction.reply()`, `interaction.deferReply()`, `interaction.editReply()`, `interaction.followUp()` |
-| Component | `interaction.getStringValues()`, `interaction.getUser()`, `interaction.showModal()` | `interaction.reply()`, `interaction.deferReply()` |
-| Modal | `interaction.getTextFieldValue()`, `interaction.getSelectMenuValues()`, `interaction.getRadioGroupValue()` | `interaction.reply()` |
-
-## Environment variables
-
-See `env.example` for the full list. The critical ones:
-
-- `DISCORD_APPLICATION_ID` — from Discord Developer Portal
-- `DISCORD_PUBLIC_KEY` — from Discord Developer Portal
-- `DISCORD_BOT_TOKEN` — bot token from Discord Developer Portal
-- `DISCORD_CLIENT_SECRET` — OAuth2 client secret
-- `DISCORD_REDIRECT_URI` — OAuth2 redirect URL
-- `MONGODB_URI` — MongoDB connection string for `MiniDatabase`
+Component/modal modules use `{ customId, handler }`. The generated manifest statically imports every module, so edge/serverless bundlers can trace them while you keep file-based auto-registration.

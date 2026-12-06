@@ -4,8 +4,8 @@ import {
 	ModalChannelSelectMenuBuilder,
 	ModalRoleSelectMenuBuilder,
 	ModalUserSelectMenuBuilder,
-} from "@minesa-org/mini-interaction";
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_showcase_resolved` — opens a modal with member, role & channel select menus. */
 export const showcaseResolvedButton = {

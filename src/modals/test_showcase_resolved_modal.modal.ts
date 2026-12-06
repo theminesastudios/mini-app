@@ -1,4 +1,4 @@
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+import type { ModalHandler } from "mini-interactions";
 
 /** `test_showcase_resolved_modal` — reads resolved users, roles and channels. */
 export const showcaseResolvedModal = {

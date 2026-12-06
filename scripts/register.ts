@@ -1,9 +1,8 @@
 import "dotenv/config";
 
-import {
-	MiniInteraction,
-	RoleConnectionMetadataTypes,
-} from "@minesa-org/mini-interaction";
+import { createBot, RoleConnectionMetadataTypes } from "mini-interactions";
+import { MiniInteraction } from "mini-interactions/node";
+import { registerMiniInteractions } from "../src/mini-interactions.generated.js";
 
 const botToken = process.env.DISCORD_BOT_TOKEN;
 
@@ -12,21 +11,12 @@ if (!botToken) {
 	process.exit(0);
 }
 
-const mini = new MiniInteraction({
-	commandsDirectory: "src/commands",
-	componentsDirectory: "src/components",
-});
-
-/**
- * Registers every command payload with Discord, then publishes the
- * linked-roles metadata. Run with `npm run register`.
- *
- * Set DISCORD_GUILD_ID to scope commands to one guild (instant updates);
- * leave it unset for global registration (may take up to an hour).
- */
-await mini.registerCommands(botToken);
+const bot = createBot();
+registerMiniInteractions(bot);
+await bot.syncCommands();
 console.log("✅ Commands registered.");
 
+const mini = new MiniInteraction();
 await mini.registerMetadata(botToken, [
 	{
 		key: "is_miniapp",
@@ -36,5 +26,3 @@ await mini.registerMetadata(botToken, [
 	},
 ]);
 console.log("✅ Linked-role metadata registered.");
-
-console.log("Registration complete!");

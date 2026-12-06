@@ -1,4 +1,4 @@
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+import type { ModalHandler } from "mini-interactions";
 
 /** `test_showcase_radio_check_modal` — reads radio group, checkbox group and single checkbox values. */
 export const showcaseRadioCheckModal = {

@@ -1,4 +1,4 @@
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+import type { ModalHandler } from "mini-interactions";
 
 /** `test_showcase_inputs_modal` — reads short + paragraph text input values. */
 export const showcaseInputsModal = {

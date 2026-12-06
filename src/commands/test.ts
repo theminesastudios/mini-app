@@ -13,9 +13,9 @@ import {
 	StringSelectMenuBuilder,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
-} from "@minesa-org/mini-interaction";
-import type { MessageActionRowComponent } from "@minesa-org/mini-interaction";
-import type { SlashCommandHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
+import type { MessageActionRowComponent } from "mini-interactions";
+import type { SlashCommandHandler } from "mini-interactions";
 
 const HERO_IMAGE = "https://cdn.discordapp.com/embed/avatars/0.png";
 

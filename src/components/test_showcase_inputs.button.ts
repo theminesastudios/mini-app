@@ -3,8 +3,8 @@ import {
 	ModalBuilder,
 	TextInputBuilder,
 	TextInputStyle,
-} from "@minesa-org/mini-interaction";
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
+import type { ComponentHandler } from "mini-interactions";
 
 /** `test_showcase_inputs` — opens a modal with paragraph + short text inputs. */
 export const showcaseInputsButton = {
