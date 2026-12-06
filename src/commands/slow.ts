@@ -1,10 +1,9 @@
-import { CommandBuilder } from "@minesa-org/mini-interaction";
-import type { SlashCommandHandler } from "@minesa-org/mini-interaction";
+import { CommandBuilder, defineCommand } from "mini-interactions";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** `/slow` — defers immediately, waits 4s, then edits the reply. */
-export const slowCommand = {
+export const slowCommand = defineCommand({
 	data: new CommandBuilder()
 		.setName("slow")
 		.setDescription("Tests deferred interactions (takes ~4 seconds)"),
@@ -17,5 +16,5 @@ export const slowCommand = {
 		return interaction.editReply({
 			content: "✅ Deferred interaction completed! Took ~4s.",
 		});
-	}) satisfies SlashCommandHandler,
-};
+	}),
+});

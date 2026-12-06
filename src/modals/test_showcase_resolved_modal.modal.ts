@@ -1,7 +1,7 @@
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+import { defineModal } from "mini-interactions";
 
 /** `test_showcase_resolved_modal` — reads resolved users, roles and channels. */
-export const showcaseResolvedModal = {
+export const showcaseResolvedModal = defineModal({
 	customId: "test_showcase_resolved_modal",
 
 	handler: (async (interaction) => {
@@ -27,5 +27,5 @@ export const showcaseResolvedModal = {
 				`**Channels:** ${channelLines}`,
 			].join("\n"),
 		});
-	}) satisfies ModalHandler,
-};
+	}),
+});

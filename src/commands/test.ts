@@ -1,5 +1,5 @@
 import {
-	ActionRowBuilder,
+	defineCommand,	ActionRowBuilder,
 	ButtonBuilder,
 	ButtonStyle,
 	ChannelSelectMenuBuilder,
@@ -13,14 +13,13 @@ import {
 	StringSelectMenuBuilder,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
-} from "@minesa-org/mini-interaction";
-import type { MessageActionRowComponent } from "@minesa-org/mini-interaction";
-import type { SlashCommandHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
+import type { MessageActionRowComponent } from "mini-interactions";
 
 const HERO_IMAGE = "https://cdn.discordapp.com/embed/avatars/0.png";
 
 /** `/test` — full Components V2 showcase built with mini-interaction builders only. */
-export const testCommand = {
+export const testCommand = defineCommand({
 	data: new CommandBuilder().setName("test").setDescription("Showcases every mini-interaction feature"),
 
 	handler: (async (interaction) => {
@@ -172,5 +171,5 @@ export const testCommand = {
 				),
 			],
 		});
-	}) satisfies SlashCommandHandler,
-};
+	}),
+});

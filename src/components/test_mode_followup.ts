@@ -1,7 +1,7 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import { defineComponent } from "mini-interactions";
 
 /** `test_mode_followup` — string select that sends a follow-up reply. */
-export const modeFollowupSelect = {
+export const modeFollowupSelect = defineComponent({
 	customId: "test_mode_followup",
 
 	handler: (async (interaction) => {
@@ -19,5 +19,5 @@ export const modeFollowupSelect = {
 				flags: ephemeral ? 64 : undefined,
 			},
 		});
-	}) satisfies ComponentHandler,
-};
+	}),
+});

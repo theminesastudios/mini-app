@@ -1,6 +1,6 @@
-import { mini } from "./interactions.js";
+import { mini } from "./oauth-mini.js";
 import { updateDiscordMetadata } from "../src/utils/database.js";
-import { MiniDatabase } from "@minesa-org/mini-interaction";
+import { MiniDatabase } from "mini-interactions/database";
 
 const database = MiniDatabase.fromEnv();
 

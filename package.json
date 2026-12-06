@@ -1,14 +1,14 @@
 {
-	"name": "@minesa-org/mini-app",
+	"name": "mini-app",
 	"version": "2.0.1",
-	"description": "Mini-Interaction <3 — app template on the modular router stack.",
+	"description": "Starter template for modular Discord bots built with mini-interactions.",
 	"type": "module",
 	"main": "api/interactions.ts",
 	"scripts": {
-		"build": "tsc --noEmit",
-		"mi-latest": "npm i @minesa-org/mini-interaction@latest",
-		"register": "tsx scripts/register.ts",
-		"typecheck": "tsc --noEmit"
+		"build": "bun run generate && tsc --noEmit",
+		"generate": "mini-interactions generate",
+		"register": "bun run generate && bun scripts/register.ts",
+		"typecheck": "bun run generate && tsc --noEmit"
 	},
 	"keywords": [
 		"discord",
@@ -19,13 +19,13 @@
 	"author": "Minesa",
 	"license": "MIT",
 	"dependencies": {
-		"@minesa-org/mini-interaction": "^0.9.0",
+		"mini-interactions": "^0.16.0",
 		"dotenv": "^17.2.3",
-		"mongodb": "^7.0.0"
+		"mongodb": "^7.0.0",
+		"@vercel/functions": "^1.6.0"
 	},
 	"devDependencies": {
 		"@types/node": "^24.10.0",
-		"tsx": "^4.20.6",
 		"typescript": "^5.9.3"
 	}
 }

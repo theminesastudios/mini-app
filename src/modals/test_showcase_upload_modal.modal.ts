@@ -1,5 +1,5 @@
 import {
-	ContainerBuilder,
+	defineModal,	ContainerBuilder,
 	GalleryBuilder,
 	GalleryItemBuilder,
 	MessageFlags,
@@ -8,11 +8,10 @@ import {
 	SeparatorSpacingSize,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
-} from "@minesa-org/mini-interaction";
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+} from "mini-interactions";
 
 /** `test_showcase_upload_modal` — previews uploaded attachments in a Components V2 container. */
-export const showcaseUploadModal = {
+export const showcaseUploadModal = defineModal({
 	customId: "test_showcase_upload_modal",
 
 	handler: (async (interaction) => {
@@ -84,5 +83,5 @@ export const showcaseUploadModal = {
 			flags: MessageFlags.IsComponentsV2,
 			components: [container.toJSON()],
 		});
-	}) satisfies ModalHandler,
-};
+	}),
+});

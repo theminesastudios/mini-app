@@ -1,7 +1,7 @@
-import type { ModalHandler } from "@minesa-org/mini-interaction";
+import { defineModal } from "mini-interactions";
 
 /** `test_showcase_radio_check_modal` — reads radio group, checkbox group and single checkbox values. */
-export const showcaseRadioCheckModal = {
+export const showcaseRadioCheckModal = defineModal({
 	customId: "test_showcase_radio_check_modal",
 
 	handler: (async (interaction) => {
@@ -17,5 +17,5 @@ export const showcaseRadioCheckModal = {
 				`**Single checkbox:** ${followUp ? "✅ Yes" : "❌ No"}`,
 			].join("\n"),
 		});
-	}) satisfies ModalHandler,
-};
+	}),
+});

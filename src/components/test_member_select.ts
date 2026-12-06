@@ -1,7 +1,7 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import { defineComponent } from "mini-interactions";
 
 /** `test_member_select` — user select menu that replies mentioning the picks. */
-export const memberSelect = {
+export const memberSelect = defineComponent({
 	customId: "test_member_select",
 
 	handler: (async (interaction) => {
@@ -11,5 +11,5 @@ export const memberSelect = {
 		return interaction.reply({
 			content: `**👤 Member select** — you picked: ${mentions}`,
 		});
-	}) satisfies ComponentHandler,
-};
+	}),
+});

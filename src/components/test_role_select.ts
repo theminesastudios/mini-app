@@ -1,7 +1,7 @@
-import type { ComponentHandler } from "@minesa-org/mini-interaction";
+import { defineComponent } from "mini-interactions";
 
 /** `test_role_select` — role select menu that replies with resolved roles. */
-export const roleSelect = {
+export const roleSelect = defineComponent({
 	customId: "test_role_select",
 
 	handler: (async (interaction) => {
@@ -11,5 +11,5 @@ export const roleSelect = {
 		return interaction.reply({
 			content: `**🏷️ Role select** — you picked: ${names}`,
 		});
-	}) satisfies ComponentHandler,
-};
+	}),
+});
