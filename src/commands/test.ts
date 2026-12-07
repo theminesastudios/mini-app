@@ -95,7 +95,7 @@ export const testCommand = command(
 			new ActionRowBuilder<MessageActionRowComponent>().addComponents(
 				new StringSelectMenuBuilder()
 					.setCustomId("test_mode_edit")
-					.setPlaceholder("Edit the container (deferUpdate + editReply)")
+					.setPlaceholder("Edit the container in place")
 					.setMinValues(1)
 					.setMaxValues(1)
 					.addOptions(
