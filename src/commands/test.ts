@@ -1,5 +1,6 @@
 import {
-	defineCommand,	ActionRowBuilder,
+	command,
+	ActionRowBuilder,
 	ButtonBuilder,
 	ButtonStyle,
 	ChannelSelectMenuBuilder,
@@ -19,10 +20,9 @@ import type { MessageActionRowComponent } from "mini-interactions";
 const HERO_IMAGE = "https://cdn.discordapp.com/embed/avatars/0.png";
 
 /** `/test` — full Components V2 showcase built with mini-interaction builders only. */
-export const testCommand = defineCommand({
-	data: new CommandBuilder().setName("test").setDescription("Showcases every mini-interaction feature"),
-
-	handler: (async (interaction) => {
+export const testCommand = command(
+	new CommandBuilder().setName("test").setDescription("Showcases every mini-interaction feature"),
+	async (interaction) => {
 		const container = new ContainerBuilder().setAccentColor(0x5865f2);
 
 		// 1. Section: heading text + thumbnail accessory.
@@ -171,5 +171,5 @@ export const testCommand = defineCommand({
 				),
 			],
 		});
-	}),
-});
+	},
+);

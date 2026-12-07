@@ -1,6 +1,6 @@
 {
 	"name": "mini-app",
-	"version": "2.0.1",
+	"version": "2.1.0",
 	"description": "Starter template for modular Discord bots built with mini-interactions.",
 	"type": "module",
 	"main": "api/interactions.ts",
@@ -19,7 +19,7 @@
 	"author": "Minesa",
 	"license": "MIT",
 	"dependencies": {
-		"mini-interactions": "^0.16.0",
+		"mini-interactions": "^0.17.0",
 		"dotenv": "^17.2.3",
 		"mongodb": "^7.0.0",
 		"@vercel/functions": "^1.6.0"

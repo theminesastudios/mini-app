@@ -7,7 +7,7 @@
       "dependencies": {
         "@vercel/functions": "^1.6.0",
         "dotenv": "^17.2.3",
-        "mini-interactions": "^0.16.0",
+        "mini-interactions": "^0.17.0",
         "mongodb": "^7.0.0",
       },
       "devDependencies": {
@@ -37,7 +37,7 @@
 
     "memory-pager": ["memory-pager@1.5.0", "", {}, "sha512-ZS4Bp4r/Zoeq6+NLJpP+0Zzm0pR8whtGPf1XExKLJBAczGMnSi3It14OiNCStjQjM6NU1okjQGSxgEZN8eBYKg=="],
 
-    "mini-interactions": ["mini-interactions@0.16.0", "", { "dependencies": { "discord-api-types": "^0.38.32", "discord-interactions": "^4.4.0" }, "peerDependencies": { "@vercel/functions": "^1.6.0", "mongodb": "^7.0.0" }, "optionalPeers": ["@vercel/functions", "mongodb"], "bin": { "mini-interactions": "dist/cli.js" } }, "sha512-NVRH7wrc9YYiqv66+y+rMzUHVuu5Lm+UVnBQ/q1i6xOclTASlYx5GXLx6nNw1aNC1cIFQtBwKHoeWCYUBkb9nA=="],
+    "mini-interactions": ["mini-interactions@0.17.0", "", { "dependencies": { "discord-api-types": "^0.38.32", "discord-interactions": "^4.4.0" }, "peerDependencies": { "@vercel/functions": "^1.6.0", "mongodb": "^7.0.0" }, "optionalPeers": ["@vercel/functions", "mongodb"], "bin": { "mini-interactions": "dist/cli.js" } }, "sha512-/2KymPZ9bmQ8Nu9ktNzk2E+kGxEwg5MER6GylXogT07p6y8QJD2+EeFBN/qxvfNjaNs+acVOJwavYQvBh1sKBg=="],
 
     "mongodb": ["mongodb@7.10.0", "", { "dependencies": { "@mongodb-js/saslprep": "^1.5.0", "bson": "^7.3.4", "mongodb-connection-string-url": "^7.0.2" }, "peerDependencies": { "@aws-sdk/credential-providers": "^3.806.0", "@mongodb-js/zstd": "^7.0.0", "gcp-metadata": "^7.0.1", "kerberos": "^7.0.0", "mongodb-client-encryption": "^7.2.0", "snappy": "^7.3.2", "socks": "^2.8.6" }, "optionalPeers": ["@aws-sdk/credential-providers", "@mongodb-js/zstd", "gcp-metadata", "kerberos", "mongodb-client-encryption", "snappy", "socks"] }, "sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw=="],
 

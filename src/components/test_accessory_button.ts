@@ -1,12 +1,11 @@
-import { defineComponent } from "mini-interactions";
+import { component } from "mini-interactions";
 
 /** `test_accessory_button` — section accessory button that confirms the click. */
-export const accessoryButton = defineComponent({
-	customId: "test_accessory_button",
-
-	handler: (async (interaction) => {
+export const accessoryButton = component(
+	"test_accessory_button",
+	async (interaction) => {
 		return interaction.reply({
 			content: "✨ **Accessory button** — clicked from a Section accessory. Buttons can live in Action Rows *or* Section accessories.",
 		});
-	}),
-});
+	},
+);

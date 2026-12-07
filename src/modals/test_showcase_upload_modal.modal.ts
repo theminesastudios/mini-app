@@ -1,5 +1,6 @@
 import {
-	defineModal,	ContainerBuilder,
+	modal,
+	ContainerBuilder,
 	GalleryBuilder,
 	GalleryItemBuilder,
 	MessageFlags,
@@ -11,10 +12,9 @@ import {
 } from "mini-interactions";
 
 /** `test_showcase_upload_modal` — previews uploaded attachments in a Components V2 container. */
-export const showcaseUploadModal = defineModal({
-	customId: "test_showcase_upload_modal",
-
-	handler: (async (interaction) => {
+export const showcaseUploadModal = modal(
+	"test_showcase_upload_modal",
+	async (interaction) => {
 		const uploads = interaction.getFileUploadValues("sc_upload");
 		const first = interaction.getAttachment("sc_upload");
 
@@ -83,5 +83,5 @@ export const showcaseUploadModal = defineModal({
 			flags: MessageFlags.IsComponentsV2,
 			components: [container.toJSON()],
 		});
-	}),
-});
+	},
+);

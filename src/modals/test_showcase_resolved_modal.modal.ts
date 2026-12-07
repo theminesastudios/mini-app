@@ -1,10 +1,9 @@
-import { defineModal } from "mini-interactions";
+import { modal } from "mini-interactions";
 
 /** `test_showcase_resolved_modal` — reads resolved users, roles and channels. */
-export const showcaseResolvedModal = defineModal({
-	customId: "test_showcase_resolved_modal",
-
-	handler: (async (interaction) => {
+export const showcaseResolvedModal = modal(
+	"test_showcase_resolved_modal",
+	async (interaction) => {
 		const users = interaction.getUsers("sc_user");
 		const roles = interaction.getRoles("sc_role");
 		const channels = interaction.getChannels("sc_channel");
@@ -27,5 +26,5 @@ export const showcaseResolvedModal = defineModal({
 				`**Channels:** ${channelLines}`,
 			].join("\n"),
 		});
-	}),
-});
+	},
+);
