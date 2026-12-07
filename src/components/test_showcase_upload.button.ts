@@ -1,11 +1,10 @@
-import { defineComponent } from "mini-interactions";
+import { component } from "mini-interactions";
 import { FileUploadBuilder, LabelBuilder, ModalBuilder } from "mini-interactions";
 
 /** `test_showcase_upload` — opens a modal with a file upload component. */
-export const showcaseUploadButton = defineComponent({
-	customId: "test_showcase_upload",
-
-	handler: (async (interaction) => {
+export const showcaseUploadButton = component(
+	"test_showcase_upload",
+	async (interaction) => {
 		const modal = new ModalBuilder()
 			.setCustomId("test_showcase_upload_modal")
 			.setTitle("Showcase: File Upload")
@@ -23,5 +22,5 @@ export const showcaseUploadButton = defineComponent({
 			);
 
 		return interaction.showModal(modal);
-	}),
-});
+	},
+);

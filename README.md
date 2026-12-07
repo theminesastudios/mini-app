@@ -37,12 +37,34 @@ bun run generate
 Command module shape:
 
 ```ts
-import { CommandBuilder, defineCommand } from "mini-interactions";
+import { CommandBuilder, command } from "mini-interactions";
 
-export const myCommand = defineCommand({
-  data: new CommandBuilder().setName("my_command").setDescription("Does something"),
-  handler: (interaction) => interaction.reply({ content: "Hello!" }),
-});
+export const myCommand = command(
+  new CommandBuilder().setName("my_command").setDescription("Does something"),
+  (interaction) => interaction.reply({ content: "Hello!" }),
+);
 ```
 
-Component/modal modules use `defineComponent({ customId, handler })` and `defineModal({ customId, handler })`. The generated manifest statically imports every module, so edge/serverless bundlers can trace them while you keep file-based auto-registration.
+Component/modal modules use `component(customId, handler)` and `modal(customId, handler)`. The generated manifest statically imports every module, so edge/serverless bundlers can trace them while you keep file-based auto-registration.
+
+## Minimal HTTP-interaction app
+
+The smallest production-shaped setup is one command module, one generated manifest, and one endpoint:
+
+```txt
+api/interactions.ts        # export default bot.fetch
+src/commands/ping.ts       # command(...) module
+src/mini-interactions.generated.ts
+```
+
+```ts
+import { createBot } from "mini-interactions";
+import { registerMiniInteractions } from "../src/mini-interactions.generated.js";
+
+const bot = createBot();
+registerMiniInteractions(bot);
+
+export default bot.fetch;
+```
+
+Set `DISCORD_PUBLIC_KEY`, `DISCORD_APPLICATION_ID`, and `DISCORD_BOT_TOKEN`, run `bun run register`, then point Discord's Interactions Endpoint URL at `/api/interactions`.

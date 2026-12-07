@@ -1,14 +1,13 @@
-import { CommandBuilder, defineCommand } from "mini-interactions";
+import { CommandBuilder, command } from "mini-interactions";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** `/slow` — defers immediately, waits 4s, then edits the reply. */
-export const slowCommand = defineCommand({
-	data: new CommandBuilder()
+export const slowCommand = command(
+	new CommandBuilder()
 		.setName("slow")
 		.setDescription("Tests deferred interactions (takes ~4 seconds)"),
-
-	handler: (async (interaction) => {
+	async (interaction) => {
 		await interaction.deferReply();
 
 		await sleep(4000);
@@ -16,5 +15,5 @@ export const slowCommand = defineCommand({
 		return interaction.editReply({
 			content: "✅ Deferred interaction completed! Took ~4s.",
 		});
-	}),
-});
+	},
+);

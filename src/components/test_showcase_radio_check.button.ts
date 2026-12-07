@@ -1,5 +1,6 @@
 import {
-	defineComponent,	CheckboxBuilder,
+	component,
+	CheckboxBuilder,
 	CheckboxGroupBuilder,
 	LabelBuilder,
 	ModalBuilder,
@@ -7,10 +8,9 @@ import {
 } from "mini-interactions";
 
 /** `test_showcase_radio_check` — opens a modal with radio group, checkbox group and single checkbox. */
-export const showcaseRadioCheckButton = defineComponent({
-	customId: "test_showcase_radio_check",
-
-	handler: (async (interaction) => {
+export const showcaseRadioCheckButton = component(
+	"test_showcase_radio_check",
+	async (interaction) => {
 		const modal = new ModalBuilder()
 			.setCustomId("test_showcase_radio_check_modal")
 			.setTitle("Showcase: Radio & Checkbox")
@@ -64,5 +64,5 @@ export const showcaseRadioCheckButton = defineComponent({
 			);
 
 		return interaction.showModal(modal);
-	}),
-});
+	},
+);

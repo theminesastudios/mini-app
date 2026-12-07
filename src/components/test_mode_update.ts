@@ -1,12 +1,11 @@
-import { defineComponent } from "mini-interactions";
+import { component } from "mini-interactions";
 import type { APIContainerComponent } from "discord-api-types/v10";
 import { buildShowcaseContainer } from "./test_showcase_container.ts";
 
 /** `test_mode_update` — string select that updates the message in place. */
-export const modeUpdateSelect = defineComponent({
-	customId: "test_mode_update",
-
-	handler: (async (interaction) => {
+export const modeUpdateSelect = component(
+	"test_mode_update",
+	async (interaction) => {
 		const choice = interaction.getStringValues()[0];
 
 		if (choice === "reset") {
@@ -34,5 +33,5 @@ export const modeUpdateSelect = defineComponent({
 				},
 			],
 		});
-	}),
-});
+	},
+);

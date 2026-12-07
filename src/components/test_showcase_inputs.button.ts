@@ -1,15 +1,15 @@
 import {
-	defineComponent,	LabelBuilder,
+	component,
+	LabelBuilder,
 	ModalBuilder,
 	TextInputBuilder,
 	TextInputStyle,
 } from "mini-interactions";
 
 /** `test_showcase_inputs` — opens a modal with paragraph + short text inputs. */
-export const showcaseInputsButton = defineComponent({
-	customId: "test_showcase_inputs",
-
-	handler: (async (interaction) => {
+export const showcaseInputsButton = component(
+	"test_showcase_inputs",
+	async (interaction) => {
 		const modal = new ModalBuilder()
 			.setCustomId("test_showcase_inputs_modal")
 			.setTitle("Showcase: Text Inputs")
@@ -39,5 +39,5 @@ export const showcaseInputsButton = defineComponent({
 			);
 
 		return interaction.showModal(modal);
-	}),
-});
+	},
+);

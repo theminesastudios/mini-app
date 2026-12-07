@@ -1,10 +1,9 @@
-import { defineComponent } from "mini-interactions";
+import { component } from "mini-interactions";
 
 /** `test_mode_followup` — string select that sends a follow-up reply. */
-export const modeFollowupSelect = defineComponent({
-	customId: "test_mode_followup",
-
-	handler: (async (interaction) => {
+export const modeFollowupSelect = component(
+	"test_mode_followup",
+	async (interaction) => {
 		const choice = interaction.getStringValues()[0];
 		const ephemeral = choice === "ephemeral";
 
@@ -19,5 +18,5 @@ export const modeFollowupSelect = defineComponent({
 				flags: ephemeral ? 64 : undefined,
 			},
 		});
-	}),
-});
+	},
+);
